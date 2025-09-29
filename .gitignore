@@ -32,3 +32,22 @@ Thumbs.db
 # Arquivos de ambiente
 .env
 .env.*
+
+# IDEs
+.idea/
+.spyderproject
+.spyproject
+.ropeproject
+
+# MacOS
+.AppleDouble
+.LSOverride
+
+# Windows
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*.swp
+*.swo
+*~
