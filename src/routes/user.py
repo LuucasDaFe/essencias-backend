@@ -121,7 +121,7 @@ def get_user(user_id):
         if claims.get('role') != 'ADMIN' and current_user_id != user_id:
             return jsonify({'message': 'Access denied'}), 403
         
-        user = User.query.get(user_id)
+        user = db.session.get(User, user_id) 
         if not user:
             return jsonify({'message': 'User not found'}), 404
         
@@ -140,7 +140,7 @@ def update_user(user_id):
         if claims.get('role') != 'ADMIN' and current_user_id != user_id:
             return jsonify({'message': 'Access denied'}), 403
         
-        user = User.query.get(user_id)
+        user = db.session.get(User, user_id) 
         if not user:
             return jsonify({'message': 'User not found'}), 404
         
@@ -181,7 +181,7 @@ def delete_user(user_id):
         return admin_check
     
     try:
-        user = User.query.get(user_id)
+        user = db.session.get(User, user_id) 
         if not user:
             return jsonify({'message': 'User not found'}), 404
         
